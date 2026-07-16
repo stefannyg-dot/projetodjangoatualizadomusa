@@ -10,226 +10,293 @@
 
     <style>
 
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
         body{
-            margin: 0;
             font-family: Arial, Helvetica, sans-serif;
-            background-color: #fff5f7;
+            background-color:#F8F1EF;
+            color:#444;
         }
 
         header{
-            background-color: pink;
-            padding: 20px;
-            text-align: center;
+            background:linear-gradient(90deg,#f7b8cb,#e8b6d9);
+            padding:20px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,.1);
         }
 
         header h1{
-            margin: 0;
-            color: white;
+            color:white;
+            font-size:36px;
         }
 
         /* BANNER */
 
-        .banner {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            object-position: center;
+        .banner{
+            width:100%;
+            height:400px;
+            object-fit:cover;
+            object-position:center;
         }
 
-        /* TÍTULO */
+        /* TÍTULOS */
 
         .titulo{
-            text-align: center;
-            margin-top: 30px;
-            font-size: 32px;
+            text-align:center;
+            font-size:34px;
+            color:#b25b89;
+            margin:45px 0 30px;
+        }
+
+        /* SOBRE MIM */
+
+        .sobre{
+            max-width:1200px;
+            margin:auto;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:60px;
+            padding:20px 40px 50px;
+            flex-wrap:wrap;
+        }
+
+        .sobre-img img{
+            width:340px;
+            max-width:100%;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,.15);
+        }
+
+        .sobre-texto{
+            max-width:550px;
+        }
+
+        .sobre-texto h2{
+            color:#b25b89;
+            font-size:34px;
+            margin-bottom:20px;
+        }
+
+        .sobre-texto p{
+            font-size:18px;
+            line-height:1.8;
+            margin-bottom:18px;
+            color:#555;
         }
 
         /* CARDS */
 
         #lista-cards{
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            padding: 30px;
-            flex-wrap: wrap;
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            flex-wrap:wrap;
+            margin:40px auto;
+            padding:0 20px 40px;
         }
 
         #lista-cards div{
-            width: 220px;
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-            transition: 0.3s;
+            width:230px;
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+            transition:.3s;
         }
 
         #lista-cards div:hover{
-            transform: scale(1.05);
+            transform:translateY(-8px);
         }
 
         #lista-cards img{
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
+            width:100%;
+            height:260px;
+            object-fit:cover;
+            display:block;
         }
+
+        /* CONTATO */
+
+        .card-contato{
+            width:290px !important;
+            padding:25px;
+            text-align:center;
+        }
+
+        .card-contato h2{
+            color:#8B0000;
+            margin-bottom:15px;
+        }
+
+        .card-contato p{
+            color:#555;
+            margin-bottom:20px;
+            line-height:1.6;
+        }
+
+        .card-contato a{
+            display:inline-block;
+            padding:10px 20px;
+            background:#8B0000;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .card-contato a:hover{
+            background:#b30000;
+        }
+
+        /* RODAPÉ */
 
         footer{
-            background-color: pink;
-            text-align: center;
-            padding: 15px;
-            color: white;
-            margin-top: 20px;
+            background:linear-gradient(90deg,#f7b8cb,#e8b6d9);
+            text-align:center;
+            padding:20px;
+            color:white;
+            margin-top:30px;
         }
-        #lista-cards {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 40px 0;
-}
-
-.card-contato {
-    width: 280px;
-    padding: 25px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,.15);
-    text-align: center;
-    transition: .3s;
-}
-
-.card-contato:hover {
-    transform: translateY(-5px);
-}
-
-.card-contato h2 {
-    color: #8B0000;
-    margin-bottom: 15px;
-}
-
-.card-contato p {
-    margin-bottom: 20px;
-    color: #555;
-}
-
-.card-contato a {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #8B0000;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-}
-
-.card-contato a:hover {
-    background: #a30000;
-}
 
     </style>
+
 </head>
 
 <body>
 
-    <header>
-        <h1>Musa da Estética</h1>
-    </header>
+<header>
+    <h1>Musa da Estética</h1>
+</header>
 
-    <main>
+<main>
 
-        <!-- BANNER -->
-        <img src="{% static 'retangulo.png' %}" class="banner" alt="Banner do salão">
+    <!-- BANNER -->
+    <img src="{% static 'retangulo.png' %}" class="banner" alt="Banner do salão">
 
-        <!-- TÍTULO -->
-        <section>
-            <h1 class="titulo">Sobre mim  </h1>
-        </section>
+        <!-- SOBRE MIM -->
+    <section>
+        <h1 class="titulo">Sobre Mim</h1>
+    </section>
 
-        <!-- CARDS -->
-        <section id="lista-cards">
+    <section class="sobre">
 
-            <div>
-                <a href="">
-                    <img src="img1.png" alt="Imagem 1">
-                </a>
-            </div>
+        <div class="sobre-img">
+            <img src="{% static 'chelida.jpg' %}" alt="Chelida">
+        </div>
 
-            <div>
-                <a href="">
-                    <img src="img2.png" alt="Imagem 2">
-                </a>
-            </div>
+        <div class="sobre-texto">
 
-            <div>
-                <a href="">
-                    <img src="img3 (1).png" alt="Imagem 3">
-                </a>
-            </div>
+            <h2>Prazer, eu sou Chelida!</h2>
 
-        </section>
+            <p>
+                Sou especialista em estética avançada e apaixonada por cuidar da
+                autoestima e do bem-estar de cada cliente.
+            </p>
 
-         <!-- TÍTULO -->
-         <section>
-            <h1 class="titulo">Tratamento</h1>
-        </section>
+            <p>
+                Com mais de <strong>19 anos de experiência</strong>, ofereço um
+                atendimento humanizado, utilizando técnicas modernas e produtos
+                de alta qualidade para proporcionar resultados naturais e
+                duradouros.
+            </p>
 
-        <!-- CARDS -->
-        <section id="lista-cards">
+            <p>
+                Meu compromisso é fazer com que cada cliente se sinta acolhida,
+                valorizada e ainda mais bonita em cada atendimento.
+            </p>
 
-            <div>
-                <a href="">
-                <img src="{% static 'card_1.jpeg' %}" alt="Imagem 1"> 
-                </a>
-            </div>
+        </div>
 
-            <div>
-                <a href="">
-                    <img src="{% static 'card_2.jpeg' %}" alt="Imagem 2">
-                </a>
-            </div>
+    </section>
 
-            <div>
-                <a href="">
-                    <img src="{% static 'card_3.jpeg' %}" alt="Imagem 3">
-                </a>
-            </div>
+    <!-- TRATAMENTOS -->
+    <section>
+        <h1 class="titulo">Tratamentos</h1>
+    </section>
 
-        </section>
+    <section id="lista-cards">
 
-        <!-- TÍTULO -->
-<section>
-    <h1 class="titulo">Contato</h1>
-</section>
+        <div>
+            <a href="">
+                <img src="{% static 'card_1.png' %}" alt="Tratamento 1">
+            </a>
+        </div>
 
-        <!-- CARDS -->
-        <section id="lista-cards">
+        <div>
+            <a href="">
+                <img src="{% static 'card_2.png' %}" alt="Tratamento 2">
+            </a>
+        </div>
 
-            <div class="card-contato">
-                <h2>📞 Telefone</h2>
-                <p>(84) 99999-9999</p>
-                <a href="tel:+5584999999999">Ligar</a>
-            </div>
+        <div>
+            <a href="">
+                <img src="{% static 'card_3.png' %}" alt="Tratamento 3">
+            </a>
+        </div>
 
-            <div class="card-contato">
-                <h2>📧 E-mail</h2>
-                <p>contato@empresa.com</p>
-                <a href="mailto:contato@empresa.com">Enviar e-mail</a>
-            </div>
+    </section>
 
-            <div class="card-contato">
-                <h2>📍 Endereço</h2>
-                <p>Rua Exemplo, 123<br>Natal - RN</p>
-                <a href="https://maps.google.com" target="_blank">Ver no mapa</a>
-            </div>
+    <!-- CONTATO -->
+    <section>
+        <h1 class="titulo">Contato</h1>
+    </section>
 
-</section>
-        </section>
-    </main>
+    <section id="lista-cards">
 
-    <footer>
-        <p>© Musa da Estética</p>
-    </footer>
+        <div class="card-contato">
+
+            <h2>📞 Telefone</h2>
+
+            <p>(84) 99401-2586</p>
+
+            <a href="https://wa.me/5584994012586?text=Olá! Gostaria de agendar um horário.">
+                WhatsApp
+            </a>
+
+        </div>
+
+        <div class="card-contato">
+
+            <h2>📧 E-mail</h2>
+
+            <p>araujosteer@gmail.com</p>
+
+            <a href="mailto:araujosteer@gmail.com">
+                Enviar e-mail
+            </a>
+
+        </div>
+
+        <div class="card-contato">
+
+            <h2>📍 Endereço</h2>
+
+            <p>
+                Travessa Padre Cícero, 123<br>
+                Felipe Camarão<br>
+                Natal - RN
+            </p>
+
+            <a href="https://maps.google.com" target="_blank">
+                Ver no mapa
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>© 2026 Musa da Estética - Todos os direitos reservados.</p>
+
+</footer>
 
 </body>
-
-</html>S
+</html>
